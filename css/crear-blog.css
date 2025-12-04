@@ -1,0 +1,39 @@
+:root {
+  --bs-primary: #0033cc;
+  --bs-blue: #0033cc;
+  --bs-font-sans-serif: 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--bs-font-sans-serif);
+}
+
+.form-control-titulo {
+  border: 0;
+  border-bottom: 2px solid #ced4da;
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-bottom: 0.5rem;
+}
+
+.form-control-titulo:focus {
+  box-shadow: none;
+  border-color: var(--bs-primary);
+}
+
+.toolbar-border {
+  border-bottom: 1px solid #dee2e6;
+}
+
+.divider-yellow {
+  height: 4px;
+  width: 96px;
+  background-color: #ffc107;
+}
+
+/* Ajuste de tamaño para los iconos de Font Awesome en la barra de herramientas */
+.toolbar-icon {
+  font-size: 1rem;
+  /* 16px */
+}

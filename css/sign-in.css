@@ -1,0 +1,54 @@
+html,
+body {
+  height: 100%;
+}
+
+:root {
+  --bs-font-sans-serif: 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--bs-font-sans-serif);
+}
+
+.form-signin {
+  max-width: 330px;
+  padding: 1rem;
+}
+
+.form-signin .form-floating:focus-within {
+  z-index: 2;
+}
+
+.form-signin input[type="email"] {
+  margin-bottom: -1px;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.form-signin input[type="password"] {
+  margin-bottom: 10px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.back-to-index {
+  width: 150px;
+  height: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* SVG */
+.toga {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  & svg {
+    margin: 5%;
+  }
+}

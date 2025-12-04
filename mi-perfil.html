@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Egresados INTEP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/crear-blog.css">
+    <!-- Quill CSS -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background-color: #343a40;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background-color: #ffc107;
+            color: #000;
+        }
+
+        .nav-pills .nav-link.active,
+        .nav-pills .show>.nav-link {
+            background-color: #ffc107;
+            color: #000;
+        }
+
+        .nav-link {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block sidebar p-0">
+                <div class="position-sticky pt-3">
+                    <div class="text-center mb-4">
+                        <img id="sidebarProfileImage" src="https://via.placeholder.com/80" alt="Foto"
+                            class="rounded-circle object-fit-cover mb-2" width="80" height="80">
+                        <h6 id="sidebarProfileName" class="text-white">Cargando...</h6>
+                    </div>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fa-solid fa-house me-2"></i> Inicio
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" data-section="dashboard-home">
+                                <i class="fa-solid fa-gauge me-2"></i> Resumen
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="my-entrepreneurship">
+                                <i class="fa-solid fa-briefcase me-2"></i> Tengo un emprendimiento
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="blogDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-blog me-2"></i> Mis Blogs
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="blogDropdown">
+                                <li><a class="dropdown-item" href="#" data-section="blog">
+                                        <i class="fa-solid fa-list me-2"></i>Ver Mis Blogs
+                                    </a></li>
+                                <li><a class="dropdown-item" href="#" id="nav-create-blog">
+                                        <i class="fa-solid fa-plus me-2"></i>Crear Nuevo Blog
+                                    </a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="update-info">
+                                <i class="fa-solid fa-user-pen me-2"></i> Actualizar mi información
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="change-password">
+                                <i class="fa-solid fa-key me-2"></i> Cambiar contraseña
+                            </a>
+                        </li>
+                        <li class="nav-item mt-5">
+                            <a class="nav-link text-danger" href="#" id="logoutBtn">
+                                <i class="fa-solid fa-right-from-bracket me-2"></i> Cerrar Sesión
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Sidebar Overlay for Mobile -->
+            <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <!-- Toggle Button -->
+                <button id="sidebarToggle" class="btn btn-primary sidebar-toggle-btn" type="button">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+
+                <!-- Section: Dashboard Home -->
+                <div id="dashboard-home" class="content-section">
+                    <div
+                        class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Mi Perfil</h1>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="card shadow">
+                                <div class="card-body text-center">
+                                    <img id="profileMainImage" src="https://via.placeholder.com/150" alt="Foto"
+                                        class="rounded-circle object-fit-cover mb-3" width="150" height="150">
+                                    <h3 id="profileFullName">Cargando...</h3>
+
+                                    <div class="mt-3">
+                                        <h6>Ciclo(s) de formación realizados</h6>
+                                        <div id="profileCycles" class="mb-2"></div>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h6>Formación académica:</h6>
+                                        <div id="profilePrograms"></div>
+                                    </div>
+
+                                    <div class="mt-4">
+                                        <h4>Contacto</h4>
+                                        <p id="profilePhoneDisplay"></p>
+                                        <p id="profileEmailDisplay"></p>
+                                        <div id="profileSocialMedia" class="mt-2"></div>
+                                        <p id="profileResidenceDisplay" class="mt-3 text-muted"></p>
+                                        <hr>
+                                    </div>
+
+                                    <div class="px-4 mt-3">
+                                        <h4>Profesión</h4>
+                                        <p id="profileProfessionDisplay" class="text-secondary"></p>
+                                    </div>
+
+                                    <div class="px-4 mt-3">
+                                        <h4>Como Egresado INTEP me destaco por:</h4>
+                                        <p id="profileDestacadoDisplay" class="text-secondary"></p>
+                                    </div>
+
+                                    <div id="profileEntrepreneurshipsDisplay" class="px-4 mt-3"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: My Entrepreneurship -->
+                <div id="my-entrepreneurship" class="content-section d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2>Mis Emprendimientos</h2>
+                        <button class="btn btn-success" data-bs-toggle="modal"
+                            data-bs-target="#addEntrepreneurshipModal">
+                            <i class="fa-solid fa-plus"></i> Agregar Emprendimiento
+                        </button>
+                    </div>
+                    <div id="my-products-container" class="row">
+                        <!-- Loaded dynamically -->
+                        <div class="col-12 text-center">
+                            <p class="text-muted">Cargando tus emprendimientos...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Update Info -->
+                <div id="update-info" class="content-section d-none">
+                    <h2 class="mb-4">Actualizar Información</h2>
+                    <!-- This form mirrors the registration form -->
+                    <form id="updateInfoForm" class="needs-validation" novalidate>
+                        <!-- Fields will be populated via JS -->
+                        <div class="row">
+                            <!-- Foto de Perfil -->
+                            <div class="col-12 mb-3 text-center">
+                                <img id="currentProfileImage" src="https://via.placeholder.com/150" alt="Foto Actual"
+                                    class="rounded-circle mb-2 object-fit-cover" width="150" height="150">
+                                <div class="mt-2">
+                                    <label for="update_foto" class="form-label btn btn-outline-secondary btn-sm">Cambiar
+                                        Foto</label>
+                                    <input type="file" class="form-control d-none" id="update_foto" accept="image/*">
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nombre Completo</label>
+                                <input type="text" class="form-control" id="update_fullname" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Tipo de Documento</label>
+                                <select class="form-select" id="document-type" required>
+                                    <option value="">Escoger...</option>
+                                    <!-- Loaded dynamically -->
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Documento de Identidad</label>
+                                <input type="text" class="form-control" id="update_document" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Fecha de Grado</label>
+                                <input type="date" class="form-control" id="update_fecha_grado" required>
+                            </div>
+
+                            <!-- Ciclos de Formación -->
+                            <div class="col-12 mb-3">
+                                <label class="form-label"><strong>Ciclos de formación realizados</strong></label>
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="update_tecnico">
+                                    <label class="form-check-label" for="update_tecnico">Técnico</label>
+                                </div>
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="update_tecnologo">
+                                    <label class="form-check-label" for="update_tecnologo">Tecnólogo</label>
+                                </div>
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="update_universitario">
+                                    <label class="form-check-label" for="update_universitario">Profesional
+                                        Universitario</label>
+                                </div>
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="update_especializacion">
+                                    <label class="form-check-label" for="update_especializacion">Especialización
+                                        Universitaria</label>
+                                </div>
+                            </div>
+
+                            <!-- Programas -->
+                            <div class="col-12 mb-3">
+                                <label class="form-label"><strong>Programas Graduado</strong></label>
+                                <select id="graduado" class="form-select mb-2">
+                                    <option value="">-- Agregar programa --</option>
+                                    <!-- Loaded dynamically -->
+                                </select>
+                                <div id="program-badges" class="mt-2"></div>
+                            </div>
+
+                            <!-- Trabajo -->
+                            <div class="col-12 mb-3">
+                                <label class="form-label"><strong>¿Trabaja Actualmente?</strong></label>
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="update_si_trabaja">
+                                    <label class="form-check-label" for="update_si_trabaja">Sí</label>
+                                </div>
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="update_no_trabaja">
+                                    <label class="form-check-label" for="update_no_trabaja">No</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Tipo de Profesión</label>
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="update_empleado">
+                                    <label class="form-check-label" for="update_empleado">Empleado</label>
+                                </div>
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="update_autonomo">
+                                    <label class="form-check-label" for="update_autonomo">Autónomo</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Profesión Actual</label>
+                                <input type="text" class="form-control" id="update_profession">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Teléfono</label>
+                                <input type="text" class="form-control" id="update_phone" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="update_email" required>
+                            </div>
+
+                            <!-- País de Residencia -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">País de Residencia</label>
+                                <select class="form-select" id="update_pais_residencia" required>
+                                    <option value="">Seleccionar País...</option>
+                                    <!-- Loaded dynamically -->
+                                </select>
+                            </div>
+
+                            <!-- Ciudad de Residencia -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Ciudad de Residencia</label>
+                                <select class="form-select" id="update_ciudad_residencia" required disabled>
+                                    <option value="">Seleccionar Ciudad...</option>
+                                    <!-- Loaded dynamically -->
+                                </select>
+                            </div>
+
+                            <!-- Redes Sociales -->
+                            <div class="col-12 mb-3">
+                                <label class="form-label"><strong>Redes Sociales</strong></label>
+                                <div id="contenedorRedesSociales"></div>
+                                <button id="agregarRedesSociales" type="button"
+                                    class="btn btn-outline-primary btn-sm mt-2">
+                                    + Agregar Red Social
+                                </button>
+                            </div>
+
+                            <div class="col-12 mb-3">
+                                <label class="form-label">Destacado por</label>
+                                <textarea class="form-control" id="update_destacado" rows="3"></textarea>
+                                <div class="form-text">Breve resumen de lo más destacado de tu perfil.</div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                    </form>
+                </div>
+
+                <!-- Section: Blogs and Create new Blogs -->
+                <div id="blog" class="content-section d-none">
+                    <!-- List View -->
+                    <div id="my-blogs-list">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2 class="mb-0">Mis Blogs</h2>
+                            <button class="btn btn-primary" id="btn-create-blog">
+                                <i class="fa-solid fa-plus me-2"></i>Crear Nuevo Blog
+                            </button>
+                        </div>
+                        <div id="my-blogs-container" class="row">
+                            <!-- Blogs will be loaded here -->
+                            <div class="col-12 text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Cargando...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Create View -->
+                    <div id="create-blog-view" class="d-none">
+                        <button class="btn btn-outline-secondary mb-3" id="btn-back-to-blogs">
+                            <i class="fa-solid fa-arrow-left me-2"></i>Volver a Mis Blogs
+                        </button>
+
+                        <div class="container py-2">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-9">
+                                    <div class="text-center mb-5">
+                                        <h1 class="display-6 fw-bold text-dark">Crear un nuevo blog</h1>
+                                        <div class="divider-yellow mx-auto mt-3"></div>
+                                    </div>
+
+                                    <form id="createBlogForm" class="space-y-4">
+                                        <div class="mb-4">
+                                            <label class="form-label text-secondary fw-medium"
+                                                for="titulo">Título</label>
+                                            <input class="form-control form-control-titulo" id="titulo" name="titulo"
+                                                type="text" placeholder="Escribe el título aquí" required />
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <div
+                                                class="border border-2 border-dashed rounded-3 p-5 text-center bg-light">
+                                                <input type="file" id="blog-image" name="imagen" class="d-none"
+                                                    accept="image/*">
+                                                <button class="btn btn-primary btn-lg fw-semibold" type="button"
+                                                    onclick="document.getElementById('blog-image').click()">
+                                                    <i class="fa-solid fa-file-arrow-up align-middle me-2"></i>
+                                                    <span class="align-middle">Subir foto</span>
+                                                </button>
+                                                <p class="mt-3 text-muted" style="font-size: 0.75rem;">(Opcional)
+                                                    Tamaño
+                                                    máximo: 10 MB.</p>
+                                                <div id="blog-image-preview" class="mt-2"></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <div class="border rounded-3 bg-white">
+                                                <!-- Quill Editor Container -->
+                                                <div id="editor-container" style="height: 300px;"></div>
+                                                <input type="hidden" name="contenido" id="contenido">
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <select class="form-select" id="categoria" name="categoria" required>
+                                                <option value="" disabled selected>Categoría</option>
+                                                <option value="Noticias">Noticias</option>
+                                                <option value="Eventos">Eventos</option>
+                                                <option value="Testimonios">Testimonios</option>
+                                                <option value="Ofertas de Empleo">Ofertas de Empleo</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="text-center pt-4">
+                                            <button
+                                                class="btn btn-primary btn-lg fw-semibold shadow-sm w-100 w-sm-auto px-5"
+                                                type="submit">Publicar</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section: Change Password -->
+                <div id="change-password" class="content-section d-none">
+                    <h2 class="mb-4">Cambiar Contraseña</h2>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <form id="changePasswordForm">
+                                <div class="mb-3">
+                                    <label for="oldPassword" class="form-label">Contraseña Actual</label>
+                                    <input type="password" class="form-control" id="oldPassword" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="newPassword" class="form-label">Nueva Contraseña</label>
+                                    <input type="password" class="form-control" id="newPassword" required>
+                                    <div class="form-text">Mínimo 8 caracteres, una mayúscula, un número y un carácter
+                                        especial.</div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Actualizar Contraseña</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Add Entrepreneurship -->
+    <div class="modal fade" id="addEntrepreneurshipModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Agregar Emprendimiento</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addEntrepreneurshipForm">
+                        <!-- Tipo -->
+                        <label class="form-label"><strong>Tipo de Emprendimiento*</strong></label>
+                        <div class="form-check">
+                            <input type="radio" class="form-check-input" name="new_tipo_emprendimiento"
+                                id="new_tipo_servicio" value="Servicio" checked>
+                            <label class="form-check-label" for="new_tipo_servicio">Servicios</label>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input type="radio" class="form-check-input" name="new_tipo_emprendimiento"
+                                id="new_tipo_producto" value="Producto">
+                            <label class="form-check-label" for="new_tipo_producto">Productos</label>
+                        </div>
+
+                        <!-- Nombre -->
+                        <div class="mb-3">
+                            <label for="new_nombre_emprendimiento" class="form-label"><strong>Nombre del
+                                    Emprendimiento*</strong></label>
+                            <input type="text" class="form-control" id="new_nombre_emprendimiento" required>
+                        </div>
+
+                        <!-- Descripción General -->
+                        <div class="mb-3">
+                            <label for="new_descripcion_emprendimiento" class="form-label"><strong>Descripción
+                                    General*</strong></label>
+                            <textarea class="form-control" id="new_descripcion_emprendimiento" rows="3"
+                                required></textarea>
+                        </div>
+
+                        <!-- Fotos -->
+                        <label class="form-label"><strong>Fotos (Máximo 4)</strong></label>
+                        <div id="new-fotos-container">
+                            <!-- Dynamic Photo Inputs -->
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-sm mt-2" id="btn-add-photo-new">
+                            <i class="fa-solid fa-plus"></i> Agregar Foto
+                        </button>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" form="addEntrepreneurshipForm" class="btn btn-primary">Guardar
+                        Emprendimiento</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal View Entrepreneurship Details -->
+    <div class="modal fade" id="viewEntrepreneurshipModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="viewEmpTitle">Detalles</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <span id="viewEmpType" class="badge bg-secondary"></span>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <p id="viewEmpDesc"></p>
+                        </div>
+                        <div class="col-md-12">
+                            <h6>Galería</h6>
+                            <div id="viewEmpGallery" class="d-flex flex-wrap gap-2 justify-content-center"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Quill JS -->
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="js/myscripts.js?v=8"></script>
+</body>
+
+</html>

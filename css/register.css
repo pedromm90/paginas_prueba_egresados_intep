@@ -1,0 +1,28 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bs-font-sans-serif: 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--bs-font-sans-serif);
+}
+
+html {
+  font-size: 14px;
+  scroll-behavior: smooth;
+}
+
+
+.svg-icon {
+  margin: 2%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

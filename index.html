@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pruebas Egresados</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <nav class="navbar navbar-expand-xl navbar-light bg-light shadow-sm sticky-top">
+        <div class="container-fluid mx-2">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                    <path
+                        d="M80 259.8L289.2 345.9C299 349.9 309.4 352 320 352C330.6 352 341 349.9 350.8 345.9L593.2 246.1C602.2 242.4 608 233.7 608 224C608 214.3 602.2 205.6 593.2 201.9L350.8 102.1C341 98.1 330.6 96 320 96C309.4 96 299 98.1 289.2 102.1L46.8 201.9C37.8 205.6 32 214.3 32 224L32 520C32 533.3 42.7 544 56 544C69.3 544 80 533.3 80 520L80 259.8zM128 331.5L128 448C128 501 214 544 320 544C426 544 512 501 512 448L512 331.4L369.1 390.3C353.5 396.7 336.9 400 320 400C303.1 400 286.5 396.7 270.9 390.3L128 331.4z" />
+                </svg>
+                <div class="d-flex flex-column">
+                    <span class="fw-bold text-primary" style="line-height: 1.2;">Comunidad de Egresados</span>
+                    <small class="text-secondary" style="font-size: 0.8rem;">INTEP</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active fw-bold" href="index.html">
+                            <i class="fa-solid fa-house"></i>
+                            Inicio
+                        </a></li>
+                    <li class="nav-item"><a class="nav-link" href="perfiles-profesionales.html">
+                            <i class="fa-solid fa-user-tie"></i>
+                            Perfiles Profesionales
+                        </a></li>
+                    <li class="nav-item"><a class="nav-link" href="productos-servicios.html">
+                            <i class="fa-solid fa-box"></i>
+                            Productos y Servicios
+                        </a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">
+                            <i class="fa-solid fa-blog"></i>
+                            Blog
+                        </a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">
+                            <i class="fa-solid fa-user-graduate"></i>
+                            Orgullo INTEP
+                        </a></li>
+                </ul>
+
+                <!-- Dynamic Header Actions -->
+                <div class="d-flex ms-lg-3 align-items-center" id="header-actions">
+                    <!-- Guest Buttons -->
+                    <div id="guest-buttons">
+                        <a href="signin.html" class="btn btn-outline-primary me-2 btn-sm">
+                            <i class="fa-solid fa-user me-1"></i> Ingreso
+                        </a>
+                        <a href="register.html" class="btn btn-primary btn-sm">
+                            <i class="fa-solid fa-user-plus me-1"></i> Inscripción
+                        </a>
+                    </div>
+
+                    <!-- User Profile Dropdown -->
+                    <div id="user-profile" class="dropdown d-none">
+                        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle"
+                            id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="https://via.placeholder.com/40" alt="Perfil" id="header-profile-image"
+                                class="rounded-circle border border-2 border-warning object-fit-cover" width="40"
+                                height="40">
+                            <span class="ms-2 fw-semibold text-dark d-none d-md-block"
+                                id="header-profile-name">Usuario</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="profileDropdown">
+                            <li><a class="dropdown-item" href="mi-perfil.html"><i
+                                        class="fa-solid fa-user-gear me-2 text-primary"></i>Mi Perfil</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item text-danger" href="#" id="header-logout-btn"><i
+                                        class="fa-solid fa-right-from-bracket me-2"></i>Cerrar Sesión</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero -->
+    <div class="px-4 py-5 my-5 text-center border-bottom">
+        <svg width="60" height="80" xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+            <path
+                d="M80 259.8L289.2 345.9C299 349.9 309.4 352 320 352C330.6 352 341 349.9 350.8 345.9L593.2 246.1C602.2 242.4 608 233.7 608 224C608 214.3 602.2 205.6 593.2 201.9L350.8 102.1C341 98.1 330.6 96 320 96C309.4 96 299 98.1 289.2 102.1L46.8 201.9C37.8 205.6 32 214.3 32 224L32 520C32 533.3 42.7 544 56 544C69.3 544 80 533.3 80 520L80 259.8zM128 331.5L128 448C128 501 214 544 320 544C426 544 512 501 512 448L512 331.4L369.1 390.3C353.5 396.7 336.9 400 320 400C303.1 400 286.5 396.7 270.9 390.3L128 331.4z" />
+        </svg>
+        <h1 class="display-5 fw-bold text-body-emphasis">Comunidad de Egresados</h1>
+        <div class="col-lg-6 mx-auto">
+            <p class="lead mb-4">INTEP</p>
+            <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                <a type="button" href="#" class="btn btn-primary btn-lg px-4 gap-3">
+                    Orgullo INTEP
+                </a>
+                <a type="button" href="blog.html" class="btn btn-outline-secondary btn-lg px-4">
+                    Accede a nuestra comunidad
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Información general -->
+    <div class="container">
+        <div class="row g-5 py-5">
+            <div class="col-lg-6">
+                <h2 class="text-body-emphasis lh-1 mb-5 info-general">Información general</h2>
+                <p class="lead" style="font-size: 20px; text-align: justify;">
+                    El Egresado del Instituto de Educación Técnica Profesional - INTEP es considerado un profesional que
+                    se
+                    caracteriza por su adaptabilidad al cambio, su constante búsqueda del conocimiento, su participación
+                    en
+                    la resolución de conflictos y se convierte en transformador de su entorno e impulsador de progreso,
+                    mejorando las condiciones de vida de la comunidad. De igual forma, constituye un componente
+                    importante
+                    dentro de la organización institucional y de la proyección con la realidad social, cultural,
+                    política,
+                    económica e histórica del país en general.
+                </p>
+            </div>
+            <div class="col-lg-6 text-center">
+                <!-- Foto representativa - Egresados -->
+                <img src="img/egresados.png" class="d-block mt-3 w-100 mb-2" alt="Egresados INTEP">
+                <span style="font-style: italic; color: #0038e3; font-weight: 600;">"EGRESADOS INTEP, LA FUERZA
+                    PROFESIONAL QUE MUEVE LA REGIÓN"</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Algunos Perfiles Profesionales -->
+    <div class="container my-5">
+        <div class="row">
+            <h2 class="text-body-emphasis lh-1 mb-5">Algunos Perfiles Profesionales</h2>
+            <div class="mb-4">
+                <p class="lead" style="font-size: 20px; text-align: justify;">
+                    Los egresados de nuestra institución son destacados en diferentes ramas económicas, sociales,
+                    culturales, etc. Contribuyen en el crecimiento de la región y a nivel nacional. Destacamos en esta
+                    sección, algunos de nuestros egresados INTEP, ya que representan nuestra misión, como la visión de
+                    nuestra institución y motivarán a futuros profesionales en su proceso de formación educativa.
+                    <a class="text-dark fw-semibold text-decoration-none link-offset-2 ver-mas"
+                        href="perfiles-profesionales.html">Ver más</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Cards Container -->
+        <div class="container-fluid">
+            <div class="row" id="egresados-container">
+                <!-- Dynamic Cards will be appended here -->
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="js/myscripts.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="css/sign-in.css">
+    <link rel="stylesheet" href="css/btn-upload.css">
+    <link rel="stylesheet" href="css/register.css">
+</head>
+
+<body>
+
+    <!-- Register's Form -->
+    <main class="py-5 px-5">
+        <div class="container">
+            <div class="svg-icon">
+                <svg width="120" height="120" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 640 640"><!--!Font Awesome Free v7.0.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                    <path
+                        d="M80 259.8L289.2 345.9C299 349.9 309.4 352 320 352C330.6 352 341 349.9 350.8 345.9L593.2 246.1C602.2 242.4 608 233.7 608 224C608 214.3 602.2 205.6 593.2 201.9L350.8 102.1C341 98.1 330.6 96 320 96C309.4 96 299 98.1 289.2 102.1L46.8 201.9C37.8 205.6 32 214.3 32 224L32 520C32 533.3 42.7 544 56 544C69.3 544 80 533.3 80 520L80 259.8zM128 331.5L128 448C128 501 214 544 320 544C426 544 512 501 512 448L512 331.4L369.1 390.3C353.5 396.7 336.9 400 320 400C303.1 400 286.5 396.7 270.9 390.3L128 331.4z" />
+                </svg>
+            </div>
+            <h2 class="text-center">Formulario de registro</h2>
+
+            <div class="row my-4">
+                <div class="col-md-6 mx-auto">
+                    <form class="needs-validation" novalidate>
+                        <!-- Nombre Completo -->
+                        <div class="col-12">
+                            <label for="fullname" class="form-label">
+                                <strong>Nombre Completo*</strong>
+                            </label>
+                            <input type="text" class="form-control" id="fullname" placeholder="Nombre(s) y Apellidos"
+                                required>
+                            <div class="invalid-feedback">
+                                Por favor ingresa tu Nombre Completo.
+                            </div>
+                        </div>
+
+                        <!-- Documento de Identidad -->
+                        <div class="row">
+                            <div class="col-md-5 mt-3">
+                                <label for="document-type" class="form-label">
+                                    <strong>Tipo de Documento*</strong>
+                                </label>
+                                <select class="form-select" id="document-type" required>
+                                    <option value="">Escoger...</option>
+                                    <!-- Options loaded dynamically -->
+                                </select>
+                                <div class="invalid-feedback">
+                                    Por favor selecciona el tipo de documento
+                                </div>
+                            </div>
+                            <div class="col-md-7 mt-3">
+                                <label for="document" class="form-label">
+                                    <strong>Documento de Identidad*</strong>
+                                </label>
+                                <input type="text" class="form-control" id="document"
+                                    placeholder="Documento de Identidad" required>
+                                <div class="invalid-feedback">
+                                    Por favor ingresa tu Documento de Identidad.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lugar de Residencia -->
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <label for="pais_residencia" class="form-label">
+                                    <strong>País de Residencia*</strong>
+                                </label>
+                                <select class="form-select" id="pais_residencia" required>
+                                    <option value="">Seleccionar País...</option>
+                                    <!-- Options loaded dynamically -->
+                                </select>
+                                <div class="invalid-feedback">
+                                    Por favor selecciona tu país de residencia.
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="ciudad_residencia" class="form-label">
+                                    <strong>Ciudad de Residencia*</strong>
+                                </label>
+                                <select class="form-select" id="ciudad_residencia" required disabled>
+                                    <option value="">Seleccionar Ciudad...</option>
+                                    <!-- Options loaded dynamically based on country -->
+                                </select>
+                                <div class="invalid-feedback">
+                                    Por favor selecciona tu ciudad de residencia.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Subir Foto -->
+                        <div class="col-12 mx-auto mt-3">
+                            <p class="fw-bold text-body-emphasis mb-2">
+                                Sube tu foto de perfil
+                                <span class="fw-normal">(Opcional)</span>
+                            </p>
+                            <p>Puedes subir tu foto de perfil, de preferencia en formatos JPG, JPEG o PNG, con un peso
+                                máximo de 10 MB.</p>
+
+                            <!-- Botón -->
+                            <div class="container">
+                                <div class="panel">
+                                    <div class="btn btn-primary button_outer mt-2">
+                                        <div class="btn_upload">
+                                            <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                                            <input type="file" id="upload_file" name="">
+                                            Subir foto
+                                        </div>
+
+                                        <!-- Progreso de subida -->
+                                        <div class="processing_bar"></div>
+                                        <!-- Caja 'Subida Exitosa' -->
+                                        <div class="success_box"></div>
+                                    </div>
+                                </div>
+                                <!-- Vista previa de error -->
+                                <div class="error_msg"></div>
+                                <!-- Vista previa de la foto cargada -->
+                                <div class="uploaded_file_view" id="uploaded_view">
+                                    <!-- Botón circulado de cerrar vista de foto -->
+                                    <span class="file_remove">X</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Checkboxes - Ciclos de formación -->
+                        <div class="col-12 mx-auto mt-3">
+                            <strong>Marque los ciclos de formación realizados*</strong>
+                            <div class="form-check mt-3">
+                                <input type="checkbox" class="form-check-input" id="tecnico">
+                                <label class="form-check-label" for="tecnico">Técnico</label>
+                            </div>
+                            <div class="form-check mt-2">
+                                <input type="checkbox" class="form-check-input" id="tecnologo">
+                                <label class="form-check-label" for="tecnologo">Tecnólogo</label>
+                            </div>
+                            <div class="form-check mt-2">
+                                <input type="checkbox" class="form-check-input" id="universitario">
+                                <label class="form-check-label" for="universitario">Profesional Universitario</label>
+                            </div>
+                            <div class="form-check mt-2">
+                                <input type="checkbox" class="form-check-input" id="especializacion">
+                                <label class="form-check-label" for="especializacion">Especialización
+                                    Universitaria</label>
+                            </div>
+                        </div>
+
+                        <!-- ¿De qué programa es Egresado? -->
+                        <div class="col-12 mt-3">
+                            <label for="graduado" class="form-label">
+                                <strong>¿De qué programa es Egresado?*</strong>
+                            </label>
+                            <select name="graduado" id="graduado" class="form-select mb-3">
+                                <option value="">-- Seleccionar programa --</option>
+                                <!-- Options loaded dynamically -->
+                            </select>
+                            <div id="program-badges" class="mt-2"></div>
+                            <div class="invalid-feedback">
+                                Por favor selecciona el tipo de documento
+                            </div>
+                        </div>
+
+                        <!-- Seleccione su última fecha de graduado -->
+                        <div class="col-12">
+                            <label for="fullname" class="form-label">
+                                <strong>Seleccione su última fecha de graduado*</strong>
+                            </label>
+                            <input type="date" class="form-control" id="fecha_graduado" required>
+                        </div>
+
+                        <!-- Checkboxes - Trabajo -->
+                        <div class="col-12 mx-auto mt-3">
+                            <strong>¿Actualmente se encuentra laborando?*</strong>
+                            <div class="form-check mt-2">
+                                <input type="checkbox" class="form-check-input" id="si_trabaja" required>
+                                <label class="form-check-label" for="si_trabaja">Sí</label>
+                                <div class="invalid-feedback">
+                                    Por favor selecciona si trabaja
+                                </div>
+                            </div>
+                            <div class="form-check mt-2">
+                                <input type="checkbox" class="form-check-input" id="no_trabaja" required>
+                                <label class="form-check-label" for="no_trabaja">No</label>
+                                <div class="invalid-feedback">
+                                    Por favor selecciona si no trabaja
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Checkboxes - Tipo de profesión -->
+                        <div class="col-12 mx-auto mt-3">
+                            <strong>Tipo de profesión*</strong>
+                            <div class="form-check mt-2">
+                                <input type="checkbox" class="form-check-input" id="empleado" required>
+                                <label class="form-check-label" for="empleado">Empleado</label>
+                                <div class="invalid-feedback">
+                                    Por favor selecciona el tipo de profesión
+                                </div>
+                            </div>
+                            <div class="form-check mt-2">
+                                <input type="checkbox" class="form-check-input" id="autonomo" required>
+                                <label class="form-check-label" for="autonomo">Autónomo</label>
+                                <div class="invalid-feedback">
+                                    Por favor selecciona el tipo de profesión
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Escribe tu profesión -->
+                        <div class="col-12 mt-3">
+                            <label for="profesion" class="form-label">
+                                <strong>Escribe tu profesión*</strong>
+                            </label>
+                            <input type="text" class="form-control" id="profesion"
+                                placeholder="Escribe tu profesión actual" required>
+                            <div class="invalid-feedback">
+                                Por favor ingresa tu profesión
+                            </div>
+                        </div>
+
+                        <!-- Escribe tu número de contacto -->
+                        <div class="col-12 mt-3">
+                            <label for="telefono" class="form-label">
+                                <strong>Escribe tu número de contacto*</strong>
+                            </label>
+                            <input type="text" class="form-control" id="telefono" required
+                                placeholder="Escribe tu número de contacto, fijo o celular. Ejemplo fijo: (602)9999999">
+                            <div class="invalid-feedback">
+                                Por favor ingresa tu número de contacto
+                            </div>
+                        </div>
+
+                        <!-- Correo electrónico -->
+                        <div class="col-12 mt-3">
+                            <label for="email" class="form-label">
+                                <strong>Correo electrónico*</strong>
+                            </label>
+                            <input type="email" class="form-control" id="email" required
+                                placeholder="Escribe tu correo electrónico">
+                            <div class="invalid-feedback">
+                                Por favor ingresa tu correo electrónico
+                            </div>
+                        </div>
+
+                        <!-- Redes sociales -->
+                        <div class="col-12 mt-3">
+                            <strong>Redes sociales*</strong>
+                            <input type="text" class="form-control" id="redes_sociales" required
+                                placeholder="Escribe tu nombre de usuario en redes sociales">
+                            <div id="contenedorRedesSociales"></div>
+                            <button id="agregarRedesSociales" type="button" class="btn btn-primary mt-2">
+                                <strong>+</strong> Agregue más redes sociales
+                            </button>
+                            <div class="invalid-feedback">
+                                Por favor ingresa tu nombre de usuario en redes sociales
+                            </div>
+                        </div>
+
+                        <!-- Emprendimientos -->
+                        <div class="col-12 mt-4">
+                            <strong>¿Tienes Emprendimientos?*</strong>
+                            <div class="form-check mt-2">
+                                <input type="radio" class="form-check-input" name="tiene_emprendimiento"
+                                    id="emprendimiento_si" value="true" required>
+                                <label class="form-check-label" for="emprendimiento_si">Sí</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" class="form-check-input" name="tiene_emprendimiento"
+                                    id="emprendimiento_no" value="false" required>
+                                <label class="form-check-label" for="emprendimiento_no">No</label>
+                            </div>
+                        </div>
+
+                        <!-- Detalles Emprendimiento (Hidden by default) -->
+                        <div id="emprendimiento-details" class="col-12 mt-3 d-none p-3 border rounded bg-light">
+                            <h5 class="mb-3">Detalles del Emprendimiento</h5>
+
+                            <!-- Tipo -->
+                            <label class="form-label"><strong>Tipo de Emprendimiento*</strong></label>
+                            <div class="form-check">
+                                <input type="radio" class="form-check-input" name="tipo_emprendimiento"
+                                    id="tipo_servicio" value="Servicio">
+                                <label class="form-check-label" for="tipo_servicio">Servicios</label>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input type="radio" class="form-check-input" name="tipo_emprendimiento"
+                                    id="tipo_producto" value="Producto">
+                                <label class="form-check-label" for="tipo_producto">Productos</label>
+                            </div>
+
+                            <!-- Nombre -->
+                            <div class="mb-3">
+                                <label for="nombre_emprendimiento" class="form-label"><strong>Nombre del
+                                        Emprendimiento*</strong></label>
+                                <input type="text" class="form-control" id="nombre_emprendimiento">
+                            </div>
+
+                            <!-- Descripción General -->
+                            <div class="mb-3">
+                                <label for="descripcion_emprendimiento" class="form-label"><strong>Descripción
+                                        General*</strong></label>
+                                <textarea class="form-control" id="descripcion_emprendimiento" rows="2"></textarea>
+                            </div>
+
+                            <!-- Fotos -->
+                            <label class="form-label"><strong>Fotos (Máximo 4)*</strong></label>
+                            <div id="fotos-container">
+                                <!-- Dynamic Photo Inputs -->
+                            </div>
+                            <button type="button" class="btn btn-secondary btn-sm mt-2" id="btn-add-photo">
+                                <i class="fa-solid fa-plus"></i> Agregar Foto
+                            </button>
+                        </div>
+
+
+                        <!-- Lo más destacado como Egresado INTEP -->
+                        <div class="col-12 mt-3">
+                            <strong>Lo más destacado como Egresado INTEP*</strong>
+                            <label for="destacadoPor" class="form-label"
+                                style="font-size: 14px; color: #afa6a6; font-style: italic;">
+                                Escribe un breve resumen de lo más destacado de tu perfil de egresado <span
+                                    style="font-size: 10px;">(Mínimo de 70 palabras)</span>
+                            </label>
+                            <textarea class="form-control" id="destacadoPor" rows="3"></textarea>
+                            <div class="invalid-feedback">
+                                Por favor escribe un breve resumen de lo más destacado de tu perfil de egresado
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-3">
+                            <button type="submit" class="btn btn-primary w-100 py-2">Registrarme</button>
+                            <a href="signin.html" class="btn btn-outline-primary w-100 py-2 my-3">Volver</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+            <footer class="footer">
+                <p class="mt-5 mb-3 text-body-secondary text-center">© <span id="year"></span></p>
+            </footer>
+        </div>
+
+    </main>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="js/myscripts.js"></script>
+</body>
+
+</html>

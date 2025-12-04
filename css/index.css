@@ -1,0 +1,304 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bs-font-sans-serif: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--bs-font-sans-serif);
+}
+
+html {
+    font-size: 13px;
+    scroll-behavior: smooth;
+}
+
+li {
+    margin: 0 7px;
+}
+
+.nav-link {
+    display: block;
+    position: relative;
+    padding: 0.2em 0;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 3.5px;
+    bottom: 0;
+    left: 0;
+    background-color: #ffc000;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease-in-out;
+}
+
+.nav-link.active::after {
+    transform: scaleX(1);
+}
+
+.nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+.btn:hover::after {
+    transform: scaleX(0);
+}
+
+.img-rounded {
+    border-radius: 50%;
+}
+
+.nav-link {
+    color: #000;
+}
+
+.nav-link:hover {
+    color: #000;
+}
+
+.nav-link.active {
+    color: #000;
+    font-weight: 600;
+}
+
+.nav-underline .nav-link.active,
+.nav-underline .show>.nav-link {
+    color: #000;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.whatsapp-link,
+.email-link {
+    color: #000;
+    text-decoration: none;
+}
+
+.whatsapp-link:hover,
+.email-link:hover {
+    color: #ffc000;
+    text-decoration: none;
+}
+
+/* Header Profile Dropdown */
+#header-profile-image {
+    border: 2px solid #ffc000;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+#header-profile-image:hover {
+    transform: scale(1.05);
+    border-color: #e6ad00;
+}
+
+.dropdown-toggle::after {
+    margin-left: 0.5em;
+}
+
+/* Card Improvements */
+.object-fit-cover {
+    object-fit: cover;
+}
+
+.hover-shadow:hover {
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important;
+    transform: translateY(-2px);
+}
+
+.transition-all {
+    transition: all 0.3s ease;
+}
+
+/* Dashboard Sidebar Toggle Styles */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 1040;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Mobile: Hidden by default */
+@media (max-width: 767.98px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+}
+
+/* Desktop: Always visible */
+@media (min-width: 768px) {
+    .sidebar {
+        transform: translateX(0);
+    }
+
+    .sidebar.collapsed {
+        transform: translateX(-100%);
+    }
+}
+
+/* Toggle Button */
+.sidebar-toggle-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1050;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.sidebar-toggle-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Mobile Overlay */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1030;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.sidebar-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Hide overlay on desktop */
+@media (min-width: 768px) {
+    .sidebar-overlay {
+        display: none;
+    }
+}
+
+/* Main Content Adjustments */
+main {
+    transition: margin-left 0.3s ease-in-out, width 0.3s ease-in-out;
+}
+
+/* Desktop: Adjust main content when sidebar is collapsed */
+@media (min-width: 768px) {
+
+    .sidebar.collapsed~main,
+    .sidebar.collapsed~.sidebar-overlay~main {
+        margin-left: 0 !important;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Adjust toggle button position when sidebar is collapsed */
+    .sidebar.collapsed~main .sidebar-toggle-btn,
+    .sidebar.collapsed~.sidebar-overlay~main .sidebar-toggle-btn {
+        left: 15px;
+    }
+}
+
+/* Mobile: Main content is always full width */
+@media (max-width: 767.98px) {
+    main {
+        margin-left: 0 !important;
+        width: 100%;
+    }
+}
+
+/* ===== RESPONSIVE HEADER STYLES ===== */
+
+/* Mobile Navigation Spacing - Updated to include up to XL breakpoint (1199.98px) */
+@media (max-width: 1199.98px) {
+
+    /* Add medium spacing between navigation items */
+    .navbar-nav .nav-item {
+        margin: 0.5rem 0;
+    }
+
+    /* User profile section appears first (above nav menus) */
+    .navbar-collapse {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Reorder: Profile first, then nav, then buttons */
+    #header-actions {
+        order: -1;
+        width: 100%;
+        margin: 1rem 0;
+        justify-content: center;
+    }
+
+    .navbar-nav {
+        order: 0;
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    /* Center align nav items in mobile */
+    .navbar-nav .nav-item {
+        text-align: center;
+    }
+
+    /* Profile dropdown styling for mobile */
+    #user-profile {
+        width: 100%;
+        justify-content: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #dee2e6;
+        margin-bottom: 0.5rem;
+    }
+
+    #user-profile .dropdown-toggle {
+        justify-content: center;
+    }
+
+    /* Dropdown menu positioning - below profile photo, above nav menus */
+    #user-profile .dropdown-menu {
+        position: static !important;
+        transform: none !important;
+        margin-top: 0.5rem;
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+
+    /* Guest buttons styling for mobile */
+    #guest-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0 1rem;
+    }
+
+    #guest-buttons .btn {
+        width: 100%;
+    }
+
+    /* Nav link hover effect - wider line for mobile */
+    .nav-link::after {
+        width: 115%;
+        left: -7.5%;
+    }
+}
