@@ -8,8 +8,8 @@
     "seed": "node backend/seed.js",
     "dev": "node --watch server.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["Comunidad de Egresados INTEP"],
+  "author": "Pedro Muñeton Martínez",
   "license": "ISC",
   "dependencies": {
     "bcrypt": "^6.0.0",
